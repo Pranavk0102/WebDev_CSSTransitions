@@ -1,0 +1,117 @@
+/* Base styles */
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f0f0f0;
+  text-align: center;
+}
+
+.title {
+  margin-top: 30px;
+  font-size: 2.5rem;
+  color: #333;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+}
+
+/* Card styles */
+.card {
+  width: 150px;
+  height: 150px;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* Individual colors */
+.slide {
+  background-color: #3498db; /* Blue */
+}
+.rotate {
+  background-color: #e74c3c; /* Red */
+}
+.zoom {
+  background-color: #2ecc71; /* Green */
+}
+.fade {
+  background-color: #9b59b6; /* Purple */
+}
+
+/* Slide Animation */
+#slide-toggle:checked + .slide {
+  animation: slideIn 0.8s ease forwards;
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(-200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Rotate Animation */
+#rotate-toggle:checked + .rotate {
+  animation: rotateIn 0.8s ease forwards;
+}
+
+@keyframes rotateIn {
+  0% {
+    transform: rotate(-360deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Zoom Animation */
+#zoom-toggle:checked + .zoom {
+  animation: zoomIn 0.8s ease forwards;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Fade Animation */
+#fade-toggle:checked + .fade {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Add hover effect for fun */
+.card:hover {
+  transform: scale(1.05);
+}
